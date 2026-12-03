@@ -122,6 +122,30 @@ final class ItemTable {
 	}
 
 	/**
+	 * Remove one line of a booking, such as a charge added after the booking was made.
+	 *
+	 * @param int $booking_id The booking, so a line id from elsewhere cannot touch another booking.
+	 * @param int $id         The line.
+	 *
+	 * @return bool Whether a line was removed.
+	 */
+	public function delete_line( int $booking_id, int $id ): bool {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table, no object cache to invalidate.
+		$deleted = $wpdb->delete(
+			Db::table( 'booking_items' ),
+			array(
+				'id'         => $id,
+				'booking_id' => $booking_id,
+			),
+			array( '%d', '%d' )
+		);
+
+		return (int) $deleted > 0;
+	}
+
+	/**
 	 * Remove every line of a booking, before it is repriced or destroyed.
 	 *
 	 * @param int $booking_id The booking.

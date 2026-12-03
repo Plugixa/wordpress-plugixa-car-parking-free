@@ -4,7 +4,7 @@ Tags: parking, parking booking, reservation, car park, booking
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.2
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -253,6 +253,12 @@ The plugin itself sends nothing to any outside service: no analytics, no trackin
 20. Booking form, Minimal design - one column with a progress bar
 
 == Changelog ==
+
+= 1.4.0 =
+* Changed: a booking marked Completed or No-show keeps that status when a payment or refund is recorded for it later. Before, it went back to Paid or Confirmed.
+* Changed: the booking page of a completed booking no longer offers "Pay on arrival", since the stay is over. Ways to pay online are still offered.
+* Add-on: the check-in QR code is no longer shown on the booking page, invoice and emails once a booking is completed. A no-show keeps it, in case the car arrives late.
+* Add-on: overstay charges. Set a charge per hour (part hours round up) or a fixed fee, with a grace period, for a car park, and a different one for a space type if you like, with or without your tax rates on top. When staff check a car out after its booked exit, the charge is added to the booking and its invoice. The check-in screen shows it, and staff can mark it paid at the gate, email the customer a link to pay it online, or waive it. When your site takes no payments online, the email asks the customer to contact you to pay instead. An emailed link still unpaid after a few days gets one reminder (Settings, Overstay charges). The bookings list can show only unpaid, paid or waived overstays. While a car is still in past its exit, the check-in screen shows "Overstaying" and what checking out now would add.
 
 = 1.3.2 =
 * Fix: emails show the entry and exit times in your date and time format, as the invoice does, instead of "2026-11-24 00:00:00".

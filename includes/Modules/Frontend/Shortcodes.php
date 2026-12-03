@@ -228,6 +228,11 @@ final class Shortcodes {
 
 		$gateways = $unpaid ? $this->gateways->available() : array();
 
+		// A stay that is over can no longer be paid on arrival, so only the ways to pay online stay.
+		if ( 'completed' === (string) ( $booking['status'] ?? '' ) ) {
+			$gateways = array_values( array_filter( $gateways, static fn( $gateway ): bool => ! empty( $gateway['online'] ) ) );
+		}
+
 		/**
 		 * The ways to pay a booking's summary page offers. Empty offers none.
 		 *

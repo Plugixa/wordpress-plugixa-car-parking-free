@@ -32,6 +32,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class PaymentService {
 
+	/**
+	 * Statuses that say how a stay ended, which a later payment or refund does not change.
+	 *
+	 * @var string[]
+	 */
+	private const FINISHED = array( 'completed', 'no_show' );
+
 	public function __construct(
 		private readonly PaymentRepository $payments,
 		private readonly BookingRepository $bookings,
@@ -221,6 +228,12 @@ final class PaymentService {
 			$payment_status = 'unpaid';
 			// Everything was refunded out of a booking that had been paid for.
 			$status = in_array( $booking['status'], array( 'paid', 'confirmed' ), true ) ? 'refunded' : $booking['status'];
+		}
+
+		// A stay that is over keeps saying so: money that comes or goes afterwards, such as a
+		// balance settled after the car has left, changes what is paid, not how the stay ended.
+		if ( in_array( (string) $booking['status'], self::FINISHED, true ) ) {
+			$status = (string) $booking['status'];
 		}
 
 		$update = array(
